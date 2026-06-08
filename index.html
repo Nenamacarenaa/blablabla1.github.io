@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunter Taschenrechner</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calculator {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    border: none;
+    border-radius: 15px;
+    background: #f8f9fa;
+    font-size: 32px;
+    text-align: right;
+    padding: 0 15px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 75px);
+    gap: 10px;
+}
+
+button {
+    height: 70px;
+    border: none;
+    border-radius: 18px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Zahlenfarben */
+.n0 { background: #ff0a78; color: white; }
+.n1 { background: #ff5da2; color: white; }
+.n2 { background: #ff85c1; color: white; }
+.n3 { background: #ffc2e2; color: black; }
+.n4 { background: #ffb703; color: black; }
+.n5 { background: #fb8500; color: white; }
+.n6 { background: #8ecae6; color: black; }
+.n7 { background: #219ebc; color: white; }
+.n8 { background: #c77dff; color: white; }
+.n9 { background: #7b2cbf; color: white; }
+
+.comma {
+    background: #adb5bd;
+    color: white;
+}
+
+.operator {
+    background: #222;
+    color: white;
+}
+
+.equals {
+    background: #00c853;
+    color: white;
+}
+
+.clear {
+    background: #e63946;
+    color: white;
+    grid-column: span 4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+        <button class="num n7" onclick="appendValue('7')">7</button>
+        <button class="num n8" onclick="appendValue('8')">8</button>
+        <button class="num n9" onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+
+        <button class="num n4" onclick="appendValue('4')">4</button>
+        <button class="num n5" onclick="appendValue('5')">5</button>
+        <button class="num n6" onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button class="num n1" onclick="appendValue('1')">1</button>
+        <button class="num n2" onclick="appendValue('2')">2</button>
+        <button class="num n3" onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button class="num n0" onclick="appendValue('0')">0</button>
+        <button class="comma" onclick="appendValue('.')">.</button>
+        <button class="equals" onclick="calculate()">=</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+    </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function appendValue(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function calculate() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Fehler";
+    }
+}
+</script>
+
+</body>
+</html>
